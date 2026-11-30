@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARDOGS FPS Optimizer 2026 — Stutter &amp; Frame Times</title>
+<meta name="description" content="WARDOGS FPS Optimizer – improve frame pacing, optimize Windows settings and troubleshoot stuttering.">
+<meta name="keywords" content="WARDOGS FPS Optimizer, WARDOGS stutter fix, WARDOGS fps boost, WARDOGS performance, WARDOGS frame rate, WARDOGS lag fix, WARDOGS optimization tool, WARDOGS game settings, frame pacing, frametime analyzer, NVIDIA 621.14, NVIDIA 621.24, NVIDIA 621.35, GPU profile manager, process priority, Windows gaming tweaks, low-end PC">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14160f">
+<link rel="canonical" href="https://VictorShoutNet.github.io/wardogs-optimizer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WARDOGS FPS Optimizer">
+<meta property="og:title" content="WARDOGS FPS Optimizer 2026 — Stutter &amp; Frame Times">
+<meta property="og:description" content="WARDOGS FPS Optimizer – improve frame pacing, optimize Windows settings and troubleshoot stuttering.">
+<meta property="og:url" content="https://VictorShoutNet.github.io/wardogs-optimizer/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WARDOGS FPS Optimizer 2026 — Stutter &amp; Frame Times">
+<meta name="twitter:description" content="WARDOGS FPS Optimizer – improve frame pacing, optimize Windows settings and troubleshoot stuttering.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1c15'/%3E%3Cpath d='M8.5 10.5 16 23l7.5-12.5' fill='none' stroke='%23b08a4a' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Spectral:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WARDOGS FPS Optimizer",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Game performance utility",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0.0",
+  "url": "https://VictorShoutNet.github.io/wardogs-optimizer/",
+  "downloadUrl": "https://VictorShoutNet.github.io/wardogs-optimizer/",
+  "description": "WARDOGS FPS Optimizer – improve frame pacing, optimize Windows settings and troubleshoot stuttering.",
+  "isAccessibleForFree": true,
+  "license": "https://VictorShoutNet.github.io/wardogs-optimizer/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "GPU profile manager",
+    "Process priority control with per-session undo",
+    "Frametime analyzer with 1% and 0.1% lows",
+    "Driver checker for NVIDIA 621.14, 621.24 and 621.35",
+    "Reversible Windows and GPU tweaks",
+    "Portable, offline, no installer"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#14160f;
+  --bg-soft:#1a1c15;
+  --panel:#1e2118;
+  --sand:#d8c9a8;
+  --brass:#b08a4a;
+  --brass-lt:#d0ab66;
+  --green:#6f7d55;
+  --paper:#ece7db;
+  --muted:#a49f8d;
+  --body:#b3ad9b;
+  --line:rgba(216,201,168,.14);
+  --line-2:rgba(216,201,168,.26);
+  --radius:16px;
+  --shadow:0 30px 60px -45px #000;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:6.5rem;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--paper);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(1100px 540px at 50% -14%, rgba(176,138,74,.17), transparent 62%),
+    radial-gradient(780px 430px at 92% 6%, rgba(111,125,85,.10), transparent 72%),
+    radial-gradient(700px 500px at 4% 62%, rgba(111,125,85,.06), transparent 75%),
+    repeating-linear-gradient(135deg, rgba(216,201,168,.018) 0 1px, transparent 1px 8px);
+}
+main{position:relative}
+h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:600;color:var(--paper);margin:0}
+p{margin:0}
+a{color:inherit}
+svg{display:block}
+::selection{background:rgba(176,138,74,.42);color:#fff}
+:focus-visible{outline:2px solid var(--brass-lt);outline-offset:3px;border-radius:4px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nowrap{white-space:nowrap}
+
+.skip{
+  position:fixed;
+  top:.7rem;
+  left:.7rem;
+  z-index:200;
+  padding:.7rem 1.1rem;
+  border-radius:10px;
+  background:var(--brass);
+  color:#17180f;
+  font-weight:700;
+  font-size:.9rem;
+  text-decoration:none;
+  transform:translateY(-160%);
+  transition:transform .2s ease;
+}
+.skip:focus{transform:translateY(0)}
+
+/* ---------- navigation ---------- */
+.nav{position:sticky;top:0;z-index:60;padding:.9rem 0 .4rem}
+.nav-in{
+  width:min(1120px,100% - 2.6rem);
+  margin-inline:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.5rem .55rem .5rem .95rem;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(20,22,15,.7);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.nav.is-scrolled .nav-in{
+  background:rgba(20,22,15,.93);
+  border-color:var(--line-2);
+  box-shadow:0 18px 40px -30px #000;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.62rem;
+  text-decoration:none;
+  color:var(--paper);
+  font-weight:700;
+  font-size:.93rem;
+  letter-spacing:.015em;
+  white-space:nowrap;
+}
+.brand-mark{width:30px;height:30px;border-radius:8px;flex:none}
+.brand-text em{font-style:normal;font-weight:500;color:#a9a391}
+.brand:hover .brand-text em{color:var(--sand)}
+.brand-text em{transition:color .25s ease}
+.nav-links{display:flex;align-items:center;gap:.15rem}
+.nav-links a{
+  padding:.5rem .92rem;
+  border-radius:999px;
+  font-size:.875rem;
+  font-weight:500;
+  color:#b0aa97;
+  text-decoration:none;
+  transition:color .2s ease,background-color .2s ease;
+}
+.nav-links a:hover{color:var(--paper);background:rgba(216,201,168,.07)}
+.burger{
+  display:none;
+  width:42px;height:42px;
+  align-items:center;justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  padding:0;
+  border:1px solid var(--line-2);
+  border-radius:999px;
+  background:rgba(216,201,168,.04);
+  color:var(--sand);
+  cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.burger span{display:block;width:16px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease),opacity .2s ease}
+.burger:hover{background:rgba(216,201,168,.09)}
+.nav.open .burger span:first-child{transform:translateY(3.3px) rotate(45deg)}
+.nav.open .burger span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+.drawer{display:none;width:min(1120px,100% - 2.6rem);margin:.5rem auto 0}
+.drawer nav{
+  display:flex;flex-direction:column;
+  padding:.5rem;
+  border:1px solid var(--line-2);
+  border-radius:18px;
+  background:rgba(24,26,19,.97);
+  box-shadow:0 24px 50px -30px #000;
+}
+.drawer a{
+  padding:.85rem 1rem;
+  border-radius:12px;
+  color:var(--sand);
+  font-size:.95rem;
+  font-weight:500;
+  text-decoration:none;
+}
+.drawer a:hover{background:rgba(216,201,168,.07);color:var(--paper)}
+/* ---------- hero ---------- */
+.hero{
+  width:min(1120px,100% - 2.6rem);
+  margin-inline:auto;
+  padding:clamp(1.8rem,4.5vw,3.2rem) 0 0;
+  text-align:center;
+}
+.kicker{
+  display:inline-block;
+  font-size:.735rem;
+  font-weight:600;
+  letter-spacing:.13em;
+  color:#bfa478;
+  padding:.4rem .85rem;
+  border:1px solid rgba(176,138,74,.28);
+  border-radius:999px;
+  background:rgba(176,138,74,.07);
+}
+#hero-title{
+  margin-top:1.1rem;
+  font-size:clamp(2.3rem,6vw,3.85rem);
+  line-height:1.03;
+  letter-spacing:-.022em;
+  text-wrap:balance;
+}
+#hero-title .year{
+  display:inline-block;
+  font-style:italic;
+  font-weight:500;
+  background:linear-gradient(96deg,#e4d6b6 0%,#c9a25b 48%,#96723a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.lede{
+  max-width:44ch;
+  margin:1rem auto 0;
+  font-size:clamp(1rem,2.1vw,1.12rem);
+  line-height:1.6;
+  color:#c3bca8;
+  text-wrap:pretty;
+}
+
+/* ---------- download block ---------- */
+.dl{
+  position:relative;
+  max-width:540px;
+  margin:clamp(1.6rem,3.6vw,2.3rem) auto 0;
+  padding:clamp(1.1rem,3.2vw,1.55rem);
+  text-align:left;
+  border:1px solid var(--line-2);
+  border-radius:20px;
+  background:linear-gradient(178deg,rgba(36,40,29,.94),rgba(25,27,20,.96));
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.045);
+  overflow:hidden;
+}
+.dl::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(176,138,74,.9),transparent);
+}
+.dl-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem 1rem;
+  padding-bottom:.95rem;
+  margin-bottom:1rem;
+  border-bottom:1px dashed rgba(216,201,168,.16);
+}
+.pw{display:inline-flex;align-items:center;gap:.55rem}
+.pw-label{font-size:.8rem;font-weight:500;color:var(--muted)}
+#pw{
+  font-family:"Manrope",sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:.07em;
+  color:var(--paper);
+  background:rgba(176,138,74,.13);
+  border:1px solid rgba(176,138,74,.42);
+  border-radius:8px;
+  padding:.26rem .68rem;
+  line-height:1.35;
+}
+.copy{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:.34rem .6rem;
+  font-family:inherit;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--sand);
+  background:transparent;
+  border:1px solid var(--line-2);
+  border-radius:8px;
+  cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.copy svg{width:14px;height:14px}
+.copy:hover{background:rgba(216,201,168,.09);border-color:rgba(216,201,168,.4)}
+.copy.is-done{color:#b9c79a;border-color:rgba(111,125,85,.6);background:rgba(111,125,85,.14)}
+.dl-meta{font-size:.755rem;letter-spacing:.02em;color:#89846f}
+
+.btn-dl{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  width:100%;
+  padding:1rem 1.2rem;
+  border:1px solid #dbbd7d;
+  border-radius:12px;
+  background:linear-gradient(180deg,#cba45d,#a37c3c);
+  color:#1c1b11;
+  font-size:1.02rem;
+  font-weight:700;
+  letter-spacing:.005em;
+  text-decoration:none;
+  box-shadow:0 10px 24px -16px rgba(176,138,74,.95),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .25s ease,filter .25s ease;
+  animation:breathe 5.5s ease-in-out infinite;
+}
+.btn-dl svg{width:19px;height:19px;flex:none}
+.btn-dl:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+  box-shadow:0 18px 34px -18px rgba(207,169,97,.85),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-dl:active{transform:translateY(0)}
+.btn-dl:focus-visible{outline-color:var(--paper);outline-offset:3px}
+.btn-dl.is-busy{animation:none;cursor:progress;filter:saturate(.9)}
+@keyframes breathe{
+  0%,100%{box-shadow:0 10px 24px -18px rgba(176,138,74,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+  50%{box-shadow:0 16px 38px -20px rgba(207,169,97,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+}
+
+.prog-row{display:flex;align-items:center;gap:.7rem;margin-top:.85rem}
+.prog{
+  flex:1;
+  height:8px;
+  border-radius:999px;
+  background:rgba(216,201,168,.09);
+  overflow:hidden;
+}
+.prog-fill{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#8a6b34,#cfa961);
+  transition:width .12s linear;
+}
+.prog-pct{
+  min-width:2.7rem;
+  text-align:right;
+  font-size:.78rem;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:#8f8a79;
+}
+.dl-note{margin-top:.95rem;font-size:.9rem;line-height:1.62;color:#c0b9a6}
+.dl-note strong{color:var(--paper);font-weight:700}
+.dl-foot{margin-top:.45rem;font-size:.765rem;line-height:1.55;color:#8b8676}
+
+/* ---------- shared section frame ---------- */
+.section{
+  width:min(1120px,100% - 2.6rem);
+  margin-inline:auto;
+  padding-block:clamp(3.4rem,7.5vw,5.6rem);
+}
+.section-head{max-width:620px;margin:0 auto clamp(2.1rem,4vw,2.9rem);text-align:center}
+.section-head h2{font-size:clamp(1.75rem,3.6vw,2.4rem);line-height:1.14;letter-spacing:-.015em}
+.section-head p{margin-top:.75rem;font-size:.98rem;line-height:1.65;color:var(--muted);text-wrap:pretty}
+
+/* ---------- feature cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.05rem;align-items:stretch;grid-auto-rows:1fr}
+.card{
+  display:flex;
+  flex-direction:column;
+  padding:1.55rem 1.45rem 1.6rem;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(33,37,26,.82),rgba(25,27,20,.72));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+  transition:transform .35s var(--ease),border-color .35s ease,box-shadow .35s ease,background-color .35s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(176,138,74,.45);
+  box-shadow:0 26px 44px -34px #000,inset 0 1px 0 rgba(255,255,255,.05);
+}
+.icon{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin-bottom:1.1rem;
+  border:1px solid rgba(176,138,74,.32);
+  border-radius:11px;
+  background:rgba(176,138,74,.1);
+  color:var(--brass-lt);
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.icon svg{width:22px;height:22px}
+.card:hover .icon{background:rgba(176,138,74,.16);border-color:rgba(176,138,74,.5)}
+.card h3{font-family:"Manrope",sans-serif;font-size:1.04rem;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.card p{margin-top:.55rem;font-size:.915rem;line-height:1.68;color:var(--body)}
+/* ---------- steps ---------- */
+.steps{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.05rem;
+  margin:0;
+  padding:0;
+}
+.steps li{
+  padding:1.6rem 1.4rem 1.45rem;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(26,28,21,.58);
+}
+.step-num{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  margin-bottom:1.05rem;
+  border:1px solid rgba(176,138,74,.55);
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,rgba(176,138,74,.24),rgba(26,28,21,.15));
+  font-family:"Spectral",Georgia,serif;
+  font-size:1.15rem;
+  font-weight:600;
+  color:#dcbd84;
+}
+.steps h3{font-family:"Manrope",sans-serif;font-size:1rem;font-weight:700;line-height:1.4}
+.steps p{margin-top:.45rem;font-size:.9rem;line-height:1.65;color:var(--body)}
+
+/* ---------- faq ---------- */
+.faq .section-head{max-width:560px}
+.qa{
+  max-width:800px;
+  margin:0 auto .65rem;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(26,28,21,.62);
+  overflow:hidden;
+  transition:border-color .25s ease,background-color .25s ease;
+}
+.qa:hover{border-color:rgba(216,201,168,.24)}
+.qa[open]{border-color:rgba(176,138,74,.4);background:rgba(30,33,24,.75)}
+.qa summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1.02rem 1.15rem;
+  font-size:.965rem;
+  font-weight:600;
+  line-height:1.5;
+  color:var(--paper);
+  cursor:pointer;
+  list-style:none;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{
+  content:"+";
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:26px;
+  height:26px;
+  border:1px solid rgba(176,138,74,.4);
+  border-radius:50%;
+  font-family:"Manrope",sans-serif;
+  font-size:1rem;
+  font-weight:500;
+  line-height:1;
+  color:#d3b47c;
+  transition:transform .3s var(--ease),background-color .25s ease;
+}
+.qa[open] summary::after{content:"−";transform:rotate(180deg);background:rgba(176,138,74,.14)}
+.qa-body{padding:0 1.15rem 1.15rem;font-size:.915rem;line-height:1.72;color:var(--body)}
+.qa-body strong{color:var(--sand);font-weight:700}
+.qa[open] .qa-body{animation:qa-in .32s ease both}
+@keyframes qa-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:clamp(2.5rem,6vw,4rem);
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(24,26,19,.5),rgba(18,20,13,.9));
+}
+.foot-in{
+  width:min(1120px,100% - 2.6rem);
+  margin-inline:auto;
+  padding:clamp(2.2rem,5vw,3rem) 0 1.8rem;
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:2.2rem;
+}
+.foot-brand p{margin-top:.85rem;font-size:.9rem;color:var(--muted);max-width:30ch;line-height:1.6}
+.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.foot-links h2{
+  font-family:"Manrope",sans-serif;
+  font-size:.735rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  color:#bfa478;
+  margin-bottom:.7rem;
+}
+.foot-links a{
+  display:block;
+  padding:.22rem 0;
+  font-size:.875rem;
+  color:#a8a28f;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.foot-links a:hover{color:var(--paper)}
+.foot-bottom{
+  width:min(1120px,100% - 2.6rem);
+  margin-inline:auto;
+  padding:1.35rem 0 2.2rem;
+  border-top:1px solid rgba(216,201,168,.09);
+}
+.seo{max-width:74ch;font-size:.8rem;line-height:1.68;color:#8a8574}
+.legal{margin-top:.75rem;font-size:.775rem;line-height:1.6;color:#767160}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .75s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+.cards .card:nth-child(2),.steps li:nth-child(2){transition-delay:.07s}
+.cards .card:nth-child(3),.steps li:nth-child(3){transition-delay:.14s}
+.cards .card:nth-child(5){transition-delay:.07s}
+.cards .card:nth-child(6){transition-delay:.14s}
+.qa:nth-of-type(2){transition-delay:.05s}
+.qa:nth-of-type(3){transition-delay:.1s}
+.qa:nth-of-type(4){transition-delay:.15s}
+.qa:nth-of-type(5){transition-delay:.2s}
+.qa:nth-of-type(6){transition-delay:.25s}
+
+/* ---------- tablet ---------- */
+@media (max-width:980px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav.open .drawer{display:block;animation:drop .28s var(--ease) both}
+  @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;gap:.8rem}
+  .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:1.1rem;align-items:start}
+  .step-num{grid-row:span 2;margin-bottom:0}
+  .steps h3{padding-top:.25rem}
+  .steps li p{grid-column:2}
+  .foot-in{grid-template-columns:1fr;gap:1.8rem}
+  .foot-brand p{max-width:44ch}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:620px){
+  .nav{padding:.65rem 0 .3rem}
+  .nav-in,.drawer,.hero,.section,.foot-in,.foot-bottom{width:calc(100% - 1.8rem)}
+  .nav-in{padding:.42rem .42rem .42rem .78rem}
+  .brand{font-size:.85rem;gap:.5rem}
+  .brand-mark{width:27px;height:27px}
+  .brand-text em{display:none}
+  .hero{padding-top:1.3rem}
+  .kicker{font-size:.685rem;letter-spacing:.1em;padding:.35rem .7rem}
+  #hero-title{font-size:clamp(2rem,9.4vw,2.55rem);margin-top:.9rem}
+  .lede{font-size:.97rem;max-width:34ch}
+  .dl{padding:1rem;border-radius:16px}
+  .dl-top{align-items:flex-start;flex-direction:column;gap:.55rem}
+  .dl-meta{font-size:.72rem}
+  .btn-dl{padding:.92rem 1rem;font-size:.96rem}
+  .dl-note{font-size:.855rem}
+  .dl-foot{font-size:.73rem}
+  .section{padding-block:2.9rem}
+  .section-head{text-align:left;margin-bottom:1.7rem}
+  .section-head h2{font-size:1.62rem}
+  .section-head p{font-size:.93rem}
+  .cards{grid-template-columns:1fr;gap:.7rem}
+  .card{padding:1.3rem 1.15rem 1.35rem}
+  .steps li{padding:1.25rem 1.1rem}
+  .qa summary{padding:.9rem 1rem;font-size:.92rem;gap:.7rem}
+  .qa-body{padding:0 1rem 1rem;font-size:.89rem}
+  .foot-in{padding-top:2rem}
+  .foot-links{gap:.8rem}
+  .seo{font-size:.765rem}
+  .legal{font-size:.745rem}
+}
+
+@media (max-width:390px){
+  #hero-title{font-size:1.92rem}
+  .pw{flex-wrap:wrap}
+  .cards,.steps{gap:.6rem}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+  .btn-dl{animation:none;box-shadow:0 10px 24px -16px rgba(176,138,74,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+  [data-reveal]{opacity:1;transform:none}
+  .card:hover{transform:none}
+  .prog-fill{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="WARDOGS FPS Optimizer, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f2218"/><path d="M8.5 10.5 16 23l7.5-12.5" fill="none" stroke="#b08a4a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text">WARDOGS <em>FPS Optimizer</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="drawer" id="drawer">
+    <nav aria-label="Mobile">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="kicker">Windows 10 &amp; 11 <span aria-hidden="true">·</span> portable <span aria-hidden="true">·</span> version 1.0.0</p>
+    <h1 id="hero-title">WARDOGS FPS Optimizer <span class="year">2026</span></h1>
+    <p class="lede">Find out whether your stutter is your driver — then measure what actually changes.</p>
+
+    <div class="dl" aria-labelledby="dl-title">
+      <h2 class="visually-hidden" id="dl-title">Download WARDOGS FPS Optimizer</h2>
+
+      <div class="dl-top">
+        <div class="pw">
+          <span class="pw-label">Password</span>
+          <code id="pw">github</code>
+          <button class="copy" id="copy" type="button" aria-label="Copy password to clipboard">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A2.5 2.5 0 0 0 10.5 3h-5A2.5 2.5 0 0 0 3 5.5v5A2.5 2.5 0 0 0 5.5 13H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="copy-txt">Copy</span>
+          </button>
+        </div>
+        <p class="dl-meta">WardogsFPSOptimizer.zip <span aria-hidden="true">·</span> 1.0.0 <span aria-hidden="true">·</span> 64-bit</p>
+      </div>
+
+      <a id="dl" class="btn-dl" href="files/WardogsFPSOptimizer.zip" download="WardogsFPSOptimizer.zip">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0 4-4m-4 4-4-4M3.5 16.5h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download for Windows</span>
+      </a>
+
+      <div class="prog-row">
+        <div class="prog" id="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Preparing download">
+          <span class="prog-fill" id="progFill"></span>
+        </div>
+        <span class="prog-pct" id="pct">0%</span>
+      </div>
+
+      <p class="dl-note">Unzip with the password above, then right-click the executable and choose <strong>Run as administrator</strong>.</p>
+      <p class="dl-foot">No installer, no account, no background service. Administrator rights are requested by Windows itself, and the driver check still runs if you decline.</p>
+    </div>
+  </section>
+<section class="section" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">Six things it actually does</h2>
+      <p>Each one solves a different question. None of them promise frames the hardware cannot deliver.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 17V9.5A2.5 2.5 0 0 1 6.5 7h11A2.5 2.5 0 0 1 20 9.5V17M4 17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 15.5 15 10M12 15.5 9 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor"/></svg>
+        </span>
+        <h3>GPU profile manager</h3>
+        <p>Save a complete GPU and driver setup — power limit, clock offsets, fan curve notes — and switch between saved profiles in a click. Compare a clean profile against a tuned one on the same workload, then keep whichever one actually holds frame time.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.5 3.5 18 6l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Process priority</h3>
+        <p>Pins the game to high priority and moves background CPU hogs down a class or two. Every process it touched is listed for the session, and one click puts the whole list back the way it was.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 16.5h4l2.5-7 3 10L15.5 12l1.8 4.5H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5.5h18" stroke="currentColor" stroke-width="1.2" opacity=".35"/></svg>
+        </span>
+        <h3>Frametime analyzer</h3>
+        <p>Records real frame times while you play, then shows average FPS, 1% and 0.1% lows, and a graph of the whole session. That is the difference between proving a change helped and guessing from a counter that averages the spikes away.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 3v2.5M14.5 3v2.5M9.5 18.5V21M14.5 18.5V21M3 9.5h2.5M3 14.5h2.5M18.5 9.5H21M18.5 14.5H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m9.6 12.2 1.7 1.7 3.3-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Driver checker</h3>
+        <p>On 23 November the developers confirmed stutter and frame drops on NVIDIA driver builds 621.14, 621.24 and 621.35. The checker spots those versions and names the build to roll back to, so you stop tuning a problem you cannot tune away.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8h9.5a4.5 4.5 0 0 1 0 9H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 4.5 3.5 8 7 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 12.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+        </span>
+        <h3>Reversible Windows tweaks</h3>
+        <p>A short, documented list of Windows and GPU settings, with the original value of each one written down before anything is touched. Restore a single setting or all of them; nothing stays changed once you decide it did not help.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8.5 12 13l8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Portable and offline</h3>
+        <p>One folder, no installer, no account, no telemetry, and no background service. Copy it to a USB stick, run it, tune, close it. The only trace it leaves is the folder you put it in.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <h2 id="how-title">How a session goes</h2>
+      <p>Three steps, about half an hour the first time. The point is to change one variable and keep the evidence.</p>
+    </div>
+
+    <ol class="steps">
+      <li data-reveal>
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Check the driver</h3>
+        <p>The checker compares your NVIDIA build against the three confirmed broken ones before you change a single setting.</p>
+      </li>
+      <li data-reveal>
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Record a session</h3>
+        <p>Play normally for fifteen minutes with the analyzer running. You get frame times, 1% and 0.1% lows, and a graph of every spike.</p>
+      </li>
+      <li data-reveal>
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Keep it or undo it</h3>
+        <p>Apply one profile or tweak, record again, compare. Keep it if the lows improved; undo it if they did not.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title">Questions worth asking</h2>
+      <p>If something here is missing, open an issue on the repository and say which Windows build you are on.</p>
+    </div>
+
+    <details class="qa" data-reveal>
+      <summary>Is my stutter caused by the broken NVIDIA drivers?</summary>
+      <div class="qa-body">
+        <p>Possibly. On 23 November the developers confirmed that driver builds <strong>621.14</strong>, <strong>621.24</strong> and <strong>621.35</strong> cause stutter and frame drops in WARDOGS. Check your version first: if you are on one of those three, roll back to the previous stable build for your card and test again before changing anything else. If you are not on those builds, the frametime analyzer will show whether the spikes are regular — usually frame pacing or the driver — or random, which more often means CPU contention or thermal throttling.</p>
+      </div>
+    </details>
+
+    <details class="qa" data-reveal>
+      <summary>Why does it need administrator rights?</summary>
+      <div class="qa-body">
+        <p>Changing the priority of another process and reading GPU profile entries both require elevation. The request comes from Windows as the standard UAC prompt when you launch the program — there is no separate password and no silent elevation. If you decline, the driver checker and the frametime analyzer still work; only the priority and tweak panels are limited.</p>
+      </div>
+    </details>
+
+    <details class="qa" data-reveal>
+      <summary>Can I undo everything?</summary>
+      <div class="qa-body">
+        <p>Yes. Every change stores its original value in a file inside the tool's folder, and both single-item and full restore are available. Undo before you delete the folder — the stored originals live there, so deleting it first discards your way back.</p>
+      </div>
+    </details>
+
+    <details class="qa" data-reveal>
+      <summary>Will it give me more FPS?</summary>
+      <div class="qa-body">
+        <p>Sometimes, and usually less than people hope. It helps most when background processes are stealing CPU or when a driver is misbehaving. On a machine that is already GPU-bound at 99%, the honest gain is a smoother frame time rather than a higher average, and the analyzer will show which of the two you got.</p>
+      </div>
+    </details>
+
+    <details class="qa" data-reveal>
+      <summary>Does it work on a low-end PC or a laptop?</summary>
+      <div class="qa-body">
+        <p>That is largely who it is for. On a laptop, expect thermal limits to matter more than any tweak — the tool will show you throttling as a widening frame-time graph rather than a stable average. Use the analyzer first and treat the tuning panels as the second step, not the first.</p>
+      </div>
+    </details>
+
+    <details class="qa" data-reveal>
+      <summary>Does it phone home, need an account, or install anything?</summary>
+      <div class="qa-body">
+        <p>No. There is no account, no telemetry, no update check, and no network access of any kind. It is one portable folder that runs offline; the only download is the archive you take from this page, and you unzip it with the password shown above.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f2218"/><path d="M8.5 10.5 16 23l7.5-12.5" fill="none" stroke="#b08a4a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text">WARDOGS <em>FPS Optimizer</em></span>
+      </a>
+      <p>Measure first, change second, undo anything.</p>
+    </div>
+
+    <nav class="foot-links" aria-label="Footer">
+      <div>
+        <h2>On this page</h2>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <a href="https://github.com/VictorShoutNet/wardogs-optimizer/blob/main/README.md" rel="noopener">Readme</a>
+        <a href="https://github.com/VictorShoutNet/wardogs-optimizer/blob/main/SECURITY.md" rel="noopener">Security</a>
+        <a href="https://github.com/VictorShoutNet/wardogs-optimizer/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+        <a href="https://github.com/VictorShoutNet/wardogs-optimizer/blob/main/LICENSE" rel="noopener">MIT license</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="foot-bottom">
+    <p class="seo">WARDOGS FPS Optimizer is a portable Windows utility for players who want to fix WARDOGS stutter with evidence: it checks the NVIDIA driver against the builds the developers confirmed broken on 23 November, records real frame times with 1% and 0.1% lows, and keeps every Windows and GPU change reversible.</p>
+    <p class="legal">WARDOGS is a trademark of its respective owners; this is an unofficial fan project, not affiliated with or endorsed by the game's developer or publisher. <span class="nowrap">© 2026 WARDOGS FPS Optimizer</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var cssMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- password copy ---------- */
+  var pw = document.getElementById("pw");
+  var copyBtn = document.getElementById("copy");
+
+  function legacyCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0;pointer-events:none";
+    document.body.appendChild(field);
+    var ok = false;
+    try {
+      field.select();
+      field.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(field);
+    return !!ok;
+  }
+
+  function markCopied(ok) {
+    if (!copyBtn) return;
+    var label = copyBtn.querySelector(".copy-txt");
+    copyBtn.classList.toggle("is-done", ok);
+    if (label) label.textContent = ok ? "Copied" : "Press Ctrl+C";
+    window.clearTimeout(markCopied.timer);
+    markCopied.timer = window.setTimeout(function () {
+      copyBtn.classList.remove("is-done");
+      if (label) label.textContent = "Copy";
+    }, 1800);
+  }
+
+  if (pw && copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = (pw.textContent || "").trim();
+      var settled = false;
+      var guard;
+
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(guard);
+        markCopied(ok);
+      }
+
+      guard = window.setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        markCopied(legacyCopy(text));
+      }, 900);
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(function () {
+          finish(true);
+        }, function () {
+          finish(legacyCopy(text));
+        });
+      } else {
+        finish(legacyCopy(text));
+      }
+    });
+  }
+
+  /* ---------- download with progress ---------- */
+  var dl = document.getElementById("dl");
+  var prog = document.getElementById("prog");
+  var fill = document.getElementById("progFill");
+  var pct = document.getElementById("pct");
+  var busy = false;
+
+  function fireDownload() {
+    var link = document.createElement("a");
+    link.href = dl.getAttribute("href");
+    link.download = dl.getAttribute("download") || "WardogsFPSOptimizer.zip";
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    window.setTimeout(function () {
+      if (link.parentNode) link.parentNode.removeChild(link);
+    }, 1500);
+  }
+
+  function setProgress(value) {
+    if (fill) fill.style.width = value + "%";
+    if (pct) pct.textContent = value + "%";
+    if (prog) prog.setAttribute("aria-valuenow", String(value));
+  }
+
+  if (dl && fill && pct && prog) {
+    dl.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (busy) return;
+      busy = true;
+      dl.classList.add("is-busy");
+
+      var duration = reduceMotion.matches ? 240 : 1600;
+      var started = Date.now();
+
+      // A timer loop, deliberately not a frame-scheduled one: frame callbacks
+      // are throttled in background tabs and the download would never start
+      // if the user switched away mid-progress.
+      var tick = window.setInterval(function () {
+        var ratio = Math.min(1, (Date.now() - started) / duration);
+        setProgress(Math.round(ratio * 100));
+
+        if (ratio >= 1) {
+          window.clearInterval(tick);
+          fireDownload();
+          window.setTimeout(function () {
+            setProgress(0);
+            dl.classList.remove("is-busy");
+            busy = false;
+          }, 1800);
+        }
+      }, 40);
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var revealItems = document.querySelectorAll("[data-reveal]");
+  if (revealItems.length) {
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+      Array.prototype.forEach.call(revealItems, function (item) {
+        observer.observe(item);
+      });
+    } else {
+      Array.prototype.forEach.call(revealItems, function (item) {
+        item.classList.add("is-in");
+      });
+    }
+  }
+
+  /* ---------- nav state ---------- */
+  var nav = document.getElementById("nav");
+  var burger = document.getElementById("burger");
+
+  if (nav) {
+    var onScroll = function () {
+      nav.classList.toggle("is-scrolled", window.scrollY > 14);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------- burger drawer ---------- */
+  if (nav && burger) {
+    var setOpen = function (open) {
+      nav.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+
+    burger.addEventListener("click", function () {
+      setOpen(!nav.classList.contains("open"));
+    });
+
+    var drawer = document.getElementById("drawer");
+    if (drawer) {
+      drawer.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setOpen(false);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!nav.classList.contains("open")) return;
+      if (!nav.contains(event.target)) setOpen(false);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 980 && nav.classList.contains("open")) setOpen(false);
+    });
+
+    // Avoid a stale "open" state when the drawer is hidden by CSS.
+    if (cssMotion.matches) setOpen(false);
+  }
+})();
+</script>
+</body>
+</html>
